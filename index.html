@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MadeWith.me — Idea Note</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1014;
+    --panel:#161923;
+    --panel-2:#1D212D;
+    --line: rgba(232,230,225,0.10);
+    --text:#E8E6E1;
+    --muted:#8A8F9C;
+    --mint:#5EEAD4;
+    --amber:#F2C14E;
+    --coral:#F2765C;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--mint); color:#0E1014; }
+
+  h1,h2,h3{ font-family:'Space Grotesk', sans-serif; letter-spacing:-0.01em; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  .wrap{ max-width: 980px; margin:0 auto; padding: 0 28px; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,16,20,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding:16px 28px; }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:600; font-size:15px; font-family:'Space Grotesk', sans-serif; }
+  .brand .star{ color:var(--mint); font-size:17px; }
+  .brand .dim{ color:var(--muted); font-weight:500; }
+  nav .tag{ color:var(--muted); font-size:12px; letter-spacing:0.06em; }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding: 100px 0 80px; position:relative; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--mint);
+    border:1px solid rgba(94,234,212,0.3); padding:6px 12px; border-radius:20px;
+    margin-bottom:28px; letter-spacing:0.03em;
+  }
+  .hero h1{
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight:700; line-height:1.08; max-width:760px;
+  }
+  .hero h1 .accent{ color:var(--mint); }
+  .hero p.lede{
+    margin-top:22px; font-size:18px; color:var(--muted); max-width:560px;
+  }
+
+  /* Signature: stacking blocks -> browser window */
+  .stage{
+    margin-top:64px; height:230px; position:relative;
+    display:flex; align-items:flex-end; gap:10px;
+  }
+  .block{
+    width:56px; border-radius:6px;
+    opacity:0; transform: translateY(40px);
+    animation: rise 0.7s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .block:nth-child(1){ height:70px; background:var(--coral); animation-delay:0.05s; }
+  .block:nth-child(2){ height:120px; background:var(--panel-2); border:1px solid var(--line); animation-delay:0.15s; }
+  .block:nth-child(3){ height:170px; background:var(--mint); animation-delay:0.25s; }
+  .block:nth-child(4){ height:95px; background:var(--panel-2); border:1px solid var(--line); animation-delay:0.35s; }
+  .block:nth-child(5){ height:150px; background:var(--amber); animation-delay:0.45s; }
+  .block:nth-child(6){ height:60px; background:var(--panel-2); border:1px solid var(--line); animation-delay:0.55s; }
+  .block:nth-child(7){ height:190px; background:var(--coral); opacity:0.85; animation-delay:0.65s; }
+  @keyframes rise{ to{ opacity:1; transform:translateY(0); } }
+  @media (prefers-reduced-motion: reduce){ .block{ animation:none; opacity:1; transform:none; } }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 70px 0; border-top:1px solid var(--line); }
+  .kicker{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--amber);
+    letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px;
+  }
+  .sec-title{ font-size: clamp(24px, 3.4vw, 32px); font-weight:600; max-width:600px; letter-spacing:-0.015em; }
+  .sec-sub{ color:var(--muted); margin-top:12px; max-width:560px; font-size:15px;}
+  footer .star{ color:var(--mint); }
+
+  /* ---------- THEMES ---------- */
+  .theme-grid{
+    margin-top:40px; display:grid; grid-template-columns: repeat(2, 1fr); gap:16px;
+  }
+  .theme-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:24px; position:relative; overflow:hidden; transition: border-color .25s ease, transform .25s ease;
+  }
+  .theme-card:hover{ border-color: rgba(94,234,212,0.4); transform: translateY(-3px); }
+  .theme-card .num{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); }
+  .theme-card h3{ font-size:19px; margin-top:10px; font-weight:600; }
+  .theme-card p{ color:var(--muted); font-size:14px; margin-top:8px; }
+  .theme-card .swatch{
+    position:absolute; top:0; right:0; width:70px; height:70px;
+    border-bottom-left-radius:70px; opacity:0.5;
+  }
+  .theme-card:nth-child(1) .swatch{ background: radial-gradient(circle at top right, var(--coral), transparent 70%); }
+  .theme-card:nth-child(2) .swatch{ background: radial-gradient(circle at top right, var(--mint), transparent 70%); }
+  .theme-card:nth-child(3) .swatch{ background: radial-gradient(circle at top right, var(--amber), transparent 70%); }
+  .theme-card:nth-child(4) .swatch{ background: radial-gradient(circle at top right, #9D8CFF, transparent 70%); }
+  .theme-note{ margin-top:18px; color:var(--muted); font-size:13px; font-style:italic; }
+
+  /* ---------- FEATURES ---------- */
+  .feat-list{ margin-top:36px; border-top:1px solid var(--line); }
+  .feat-row{
+    display:grid; grid-template-columns: 28px 1fr; gap:18px;
+    padding:20px 0; border-bottom:1px solid var(--line);
+  }
+  .feat-row .mark{ color:var(--mint); font-family:'JetBrains Mono', monospace; }
+  .feat-row h4{ font-size:16px; font-weight:600; }
+  .feat-row p{ color:var(--muted); font-size:14px; margin-top:4px; }
+
+  /* ---------- FLOW ---------- */
+  .flow{
+    margin-top:44px; display:flex; align-items:center; gap:0; flex-wrap:wrap;
+  }
+  .flow-step{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:14px 18px; font-size:14px; font-weight:500; white-space:nowrap;
+  }
+  .flow-arrow{ color:var(--muted); padding:0 12px; font-family:'JetBrains Mono', monospace; }
+
+  /* ---------- USERS ---------- */
+  .chip-row{ margin-top:32px; display:flex; flex-wrap:wrap; gap:10px; }
+  .chip{
+    border:1px solid var(--line); color:var(--muted); font-size:13px;
+    padding:9px 16px; border-radius:20px; font-family:'JetBrains Mono', monospace;
+  }
+
+  footer{
+    padding:50px 0 70px; text-align:center; color:var(--muted); font-size:13px;
+    border-top:1px solid var(--line);
+  }
+  footer .brand-mini{ color:var(--text); font-weight:600; font-family:'Space Grotesk'; }
+
+  @media (max-width:640px){
+    .theme-grid{ grid-template-columns: 1fr; }
+    .stage{ height:170px; }
+    .block{ width:38px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="star">⋆</span> MadeWith<span class="dim">.me</span></div>
+    <span class="tag">IDEA NOTE — V1</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">⋆ NO-CODE WEBSITE PLATFORM</div>
+    <h1>Made with a theme.<br><span class="accent">Made without code.</span></h1>
+    <p class="lede">MadeWith.me par koi bhi user ready-made theme choose karta hai, apni photos aur text dalta hai, aur apna professional website live kar deta hai — sab kuch bina ek line code likhe.</p>
+
+    <div class="stage" aria-hidden="true">
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+    </div>
+  </div>
+</header>
+
+<section id="themes">
+  <div class="wrap">
+    <div class="kicker">⋆ Theme Library</div>
+    <h2 class="sec-title">Har zarurat ke liye, ek ready template</h2>
+    <p class="sec-sub">User sign up karte hi category choose karta hai — website already ban chuki hoti hai, sirf apna content dalna hota hai.</p>
+
+    <div class="theme-grid">
+      <div class="theme-card">
+        <div class="swatch"></div>
+        <div class="num">⋆ 01</div>
+        <h3>Birthday / Wish Website</h3>
+        <p>Personal greeting page — countdown, photo gallery, aur guest wishes ka section.</p>
+      </div>
+      <div class="theme-card">
+        <div class="swatch"></div>
+        <div class="num">⋆ 02</div>
+        <h3>OSINT-style Website</h3>
+        <p>Research / info-heavy layout — search-driven interface, data-first design.</p>
+      </div>
+      <div class="theme-card">
+        <div class="swatch"></div>
+        <div class="num">⋆ 03</div>
+        <h3>Medical / Hospital</h3>
+        <p>Doctor listing, appointment booking, departments aur emergency contact.</p>
+      </div>
+      <div class="theme-card">
+        <div class="swatch"></div>
+        <div class="num">⋆ 04</div>
+        <h3>Restaurant</h3>
+        <p>Menu display, gallery, table booking aur customer reviews section.</p>
+      </div>
+    </div>
+    <p class="theme-note">Aur categories bhi add ho sakti hain — portfolio, education, real estate, events, etc.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker">⋆ What's Inside</div>
+    <h2 class="sec-title">Core Features</h2>
+
+    <div class="feat-list">
+      <div class="feat-row">
+        <span class="mark">01</span>
+        <div><h4>Pre-built ready templates</h4><p>Har category me polished, launch-ready designs.</p></div>
+      </div>
+      <div class="feat-row">
+        <span class="mark">02</span>
+        <div><h4>Easy visual editing</h4><p>Text, images, colors aur layout — sab click-and-edit.</p></div>
+      </div>
+      <div class="feat-row">
+        <span class="mark">03</span>
+        <div><h4>Zero coding required</h4><p>Design skills ya technical knowledge ki koi zarurat nahi.</p></div>
+      </div>
+      <div class="feat-row">
+        <span class="mark">04</span>
+        <div><h4>User authentication</h4><p>Apna login/signup — har user ka apna secure account.</p></div>
+      </div>
+      <div class="feat-row">
+        <span class="mark">05</span>
+        <div><h4>Performance dashboard</h4><p>Visitors, engagement aur website performance ek jagah.</p></div>
+      </div>
+      <div class="feat-row">
+        <span class="mark">06</span>
+        <div><h4>One-click publish</h4><p>Edit se live tak — bina kisi extra setup ke.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <div class="kicker">⋆ The Journey</div>
+    <h2 class="sec-title">User Flow</h2>
+
+    <div class="flow">
+      <span class="flow-step">Sign Up</span><span class="flow-arrow">→</span>
+      <span class="flow-step">Choose Theme</span><span class="flow-arrow">→</span>
+      <span class="flow-step">Edit Content</span><span class="flow-arrow">→</span>
+      <span class="flow-step">Preview</span><span class="flow-arrow">→</span>
+      <span class="flow-step">Publish</span><span class="flow-arrow">→</span>
+      <span class="flow-step">Track Performance</span>
+    </div>
+  </div>
+</section>
+
+<section id="users">
+  <div class="wrap">
+    <div class="kicker">⋆ Who It's For</div>
+    <h2 class="sec-title">Target Users</h2>
+
+    <div class="chip-row">
+      <span class="chip">Individuals</span>
+      <span class="chip">Small Businesses</span>
+      <span class="chip">Clinics &amp; Hospitals</span>
+      <span class="chip">Restaurants</span>
+      <span class="chip">Freelancers</span>
+      <span class="chip">Creators</span>
+      <span class="chip">Researchers</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="star">⋆</span> <span class="brand-mini">MadeWith.me</span> — Idea Note · Prepared for internal discussion
+  </div>
+</footer>
+
+</body>
+</html>
